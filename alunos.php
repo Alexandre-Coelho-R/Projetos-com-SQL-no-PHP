@@ -4,7 +4,7 @@
     $conn = conectar_bd();
 
     if (isset($_POST["filtro"])){
-        $sql = "SELECT * FROM alunos WHERE sexo = :valor'";
+        $sql = "SELECT * FROM alunos WHERE sexo = :valor";
         $select = $conn -> prepare($sql);
         $select -> bindParam(":valor", $_POST["filtro"]);
         $select -> execute();
@@ -53,8 +53,8 @@
                 <td>{$linha['sexo']}</td>
                 <td>{$linha['turma']}</td>
                 <td>
-                <a href='alunos.php?id={$linha['id']}'>Editar</a>
-                <a href='alunos.php?id={$linha['id']}'>Remover</a>
+                <a href='alterarAlunos.php?id={$linha['id']}'>Editar</a>
+                <a href='excluirAlunos.php?id={$linha['id']}'>Remover</a>
                 </td>
                 </tr>
                 ";
@@ -62,6 +62,6 @@
             ?>
         </tbody>      
     </table>
-    <a href='alunos.php?id=''><p>Adicionar linha</p></a>
+    <a href='adicionarAlunos.php'><p>Adicionar linha</p></a>
 </body>
 </html>
