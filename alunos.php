@@ -3,8 +3,15 @@
 
     $conn = conectar_bd();
 
-    $sql = "SELECT * FROM alunos";
-    $select = $conn -> query($sql);
+    if (isset($_POST["filtro"])){
+        $sql = "SELECT * FROM alunos WHERE sexo = :valor'";
+        $select = $conn -> prepare($sql);
+        $select -> bindParam(":valor", $_POST["filtro"]);
+        $select -> execute();
+    } else {
+        $sql = "SELECT * FROM alunos";
+        $select = $conn -> query($sql);
+    }
 ?>
 
 <!DOCTYPE html>
@@ -17,10 +24,15 @@
 </head>
 
 <body>
-    <!-- <form action="" method="post">
+    <form action="" method="post">
         <label for="filtro">Escreva o filtro de valor: </label>
-        <input type="text" name="filtro">
-    </form> -->
+        <select name="filtro">
+            <option value="M">M</option>
+            <option value="F">F</option>
+        </select>
+        <input type="submit">
+    </form>
+    
     <table>
         <thead>
             <tr>

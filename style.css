@@ -34,3 +34,9 @@ img {
     max-height: 40px;
     height: clamp(10px, 2rem, 40px);
 }
+form {
+    margin-bottom: 3rem;
+}
+select{
+    font-size: 2rem;
+}
